@@ -1,0 +1,177 @@
+# ========================================
+# Mensajes de Administración
+# ========================================
+admin:
+  reload: "&a✓ &7MonarchCore ha sido recargado correctamente"
+  config-reloaded: "&a✓ &7Configuración recargada correctamente"
+  maintenance: "&cEl servidor está en mantenimiento. Por favor, inténtalo más tarde."
+  
+# ========================================
+# Mensajes de Error Generales
+# ========================================
+errors:
+  # Permisos
+  no-permission: "&c✖ &7No tienes permiso para usar &f{permission}&7."
+  player-only: "&c✖ &7Este comando solo puede ser ejecutado por un jugador."
+  console-only: "&c✖ &7Este comando solo puede ser ejecutado desde la consola."
+  
+  # Jugadores
+  player-not-found: "&c✖ &7Jugador &f{target} &7no encontrado o no está en línea."
+  player-not-whitelisted: "&c✖ &7El jugador &f{target} &7no está en la lista blanca."
+  
+  # Economía
+  invalid-amount: "&c✖ &7La cantidad &f{amount} &7no es válida."
+  negative-amount: "&c✖ &7La cantidad no puede ser negativa o cero."
+  cannot-pay-self: "&c✖ &7No puedes realizar esta acción contigo mismo."
+  insufficient-funds: "&c✖ &7No tienes suficiente dinero. Necesitas &f{amount}&7."
+  
+  # Argumentos
+  invalid-syntax: "&6ℹ &7Uso correcto: &f{usage}"
+  invalid-argument: "&c✖ &7Argumento inválido: &f{arg}"
+  missing-arguments: "&c✖ &7Faltan argumentos. Uso: &f{usage}"
+  too-many-arguments: "&c✖ &7Demasiados argumentos. Uso: &f{usage}"
+  
+  # General
+  internal-error: "&c✖ &7Ocurrió un error interno. Por favor, contacta a un administrador."
+  cooldown: "&c✖ &7Debes esperar &f{time} &7para volver a usar este comando."
+  world-not-found: "&c✖ &7Mundo &f{world} &7no encontrado."
+
+# ========================================
+# Sistema de Economía
+# ========================================
+economy:
+  # Comandos de dinero
+  balance:
+    self: "&a💰 &7Tus monedas: &f{balance}"
+    other: "&a💰 &7Monedas de &f{target}&7: &f{balance}"
+  
+  # Comando pay
+  pay:
+    usage: "&6ℹ &7Uso: &f/pay <jugador> <cantidad>"
+    success-sender: "&a✓ &7Enviaste &f{amount} &7a &f{receiver}&7."
+    success-receiver: "&a✓ &7Recibiste &f{amount} &7de &f{sender}&7."
+    not-enough-money: "&c✖ &7No tienes suficiente dinero para enviar &f{amount}&7."
+    minimum-amount: "&c✖ &7El monto mínimo para enviar es &f{min}&7."
+    
+  # Comandos de administración
+  admin:
+    give: "&a✓ &7Has dado &f{amount} &7a &f{target}&7. Nuevo saldo: &f{balance}"
+    set: "&a✓ &7Has establecido el saldo de &f{target} &7a &f{amount}"
+    take: "&a✓ &7Has quitado &f{amount} &7a &f{target}&7. Nuevo saldo: &f{balance}"
+    take-failed: "&c✖ &7No se pudo quitar &f{amount} &7de &f{target}&7. Saldo insuficiente."
+
+money:
+  balance-self: "&aTus monedas: &f{balance}"
+  balance-other: "&aMonedas de &f{target}&a: &f{balance}"
+
+eco-admin:
+  give-success: "&aHas dado &f{amount} &aa &f{target}&a."
+  set-success: "&aHas establecido el saldo de &f{target} &aen &f{amount}&a."
+  take-success: "&aHas quitado &f{amount} &ade &f{target}&a."
+  take-fail-not-enough: "&4El jugador &f{target} &4no tiene &f{amount} &4para quitar."
+
+teleport-init: "&6Viajando a &f{home_name} &6en &f{seconds}s&6... No te muevas."
+
+# ========================================
+# Sistema de Hogares (Homes)
+# ========================================
+homes:
+  # Mensajes de éxito
+  created: "&a✓ &7Hogar &f{home_name} &7establecido correctamente."
+  deleted: "&a✓ &7Hogar &f{home_name} &7eliminado correctamente."
+  renamed: "&a✓ &7Hogar renombrado de &f{old_name} &7a &f{new_name}&7."
+  teleport-success: "&a✓ &7¡Bienvenido a &f{home_name}&7!"
+  teleport-delay: "&6⏳ &7Teletransportando en &f{seconds} &7segundos... No te muevas."
+  
+  # Listados
+  list-header: "&6🏠 &eTus hogares &7(&f{current}&7/&f{max}&7):"
+  list-format: "&7- &f{name} &7(Mundo: &f{world}&7, X: &f{x}&7, Y: &f{y}&7, Z: &f{z}&7)"
+  list-empty: "&6ℹ &7No tienes ningún hogar guardado. Usa &f/sethome <nombre>&7."
+  
+  # Mensajes de administración
+  admin:
+    list-header: "&6🏠 &eHogares de &f{player} &7(&f{count}&7):"
+    list-empty: "&6ℹ &7El jugador &f{player} &7no tiene hogares establecidos."
+    teleported-to: "&a✓ &7Te has teletransportado al hogar &f{home} &7de &f{player}&7."
+    
+  # Mensajes de error
+  error:
+    not-found: "&c✖ &7No se encontró ningún hogar llamado &f{home_name}&7."
+    limit-reached: "&c✖ &7Has alcanzado tu límite de &f{limit} &7hogares."
+    bed-reserved: "&c✖ &7El nombre &f{bed_name} &7está reservado para tu cama."
+    no-money: "&c✖ &7No tienes suficiente dinero. Necesitas &f{cost}&7."
+    no-bed: "&c✖ &7No tienes una cama asignada o está obstruida."
+    invalid-name: "&c✖ &7El nombre solo puede contener letras (a-z, A-Z), números (0-9) y guiones bajos (_). Máximo 16 caracteres."
+    same-location: "&c✖ &7Ya tienes un hogar en esta ubicación."
+    world-disabled: "&c✖ &7No puedes establecer hogares en este mundo."
+    teleport-moved: "&c✖ &7¡Teletransporte cancelado porque te moviste!"
+
+  usage-home: "&6Tienes varios hogares. Especifica uno: &f/home <nombre>"
+  usage-delhome: "&6Tienes varios hogares. Especifica uno: &f/delhome <nombre>"
+  usage-sethome: "&6Utiliza: &f/sethome [nombre]"
+
+# ========================================
+# Sistema de Spawn
+# ========================================
+spawn:
+  # Mensajes de éxito
+  set-success: "&a✓ &7¡El spawn principal ha sido establecido!"
+  set-first-spawn-success: "&a✓ &7¡El spawn para jugadores nuevos ha sido establecido!"
+  teleport-success: "&a✓ &7¡Has sido teletransportado al spawn!"
+  teleport-other-success: "&a✓ &7Has teletransportado a &f{player} &7al spawn."
+  teleport-delay: "&6⏳ &7Teletransportando al spawn en &f{seconds} &7segundos... No te muevas."
+  
+  # Mensajes de error
+  error:
+    no-spawn: "&c✖ &7El spawn principal no ha sido establecido todavía."
+    no-permission: "&c✖ &7No tienes permiso para teletransportarte al spawn."
+    world-not-found: "&c✖ &7No se pudo encontrar el mundo del spawn."
+    teleport-moved: "&c✖ &7¡Teletransporte cancelado porque te moviste!"
+  
+# ========================================
+# Sistema de Teletransporte (TPA)
+# ========================================
+tpa:
+  # Mensajes de ayuda
+  usage: "&6ℹ &7Uso: &f/tpa <jugador>"
+  usage-here: "&6ℹ &7Uso: &f/tpahere <jugador>"
+  help: |
+    &6&lComandos de Teletransporte:
+    &e/tpa <jugador> &7- Solicitar teletransportarte a un jugador
+    &e/tpahere <jugador> &7- Pedir a un jugador que venga hacia ti
+    &e/tpaccept &7- Aceptar una solicitud de teletransporte
+    &e/tpdeny &7- Rechazar una solicitud de teletransporte
+    &e/tpacancel &7- Cancelar tu solicitud pendiente
+  
+  # Solicitudes
+  request-sent-tpa: "&a✓ &7Solicitud enviada a &f{target}&7. Esperando respuesta..."
+  request-sent-tpahere: "&a✓ &7Has pedido a &f{target} &7que venga hacia ti."
+  
+  # Recepción de solicitudes
+  request-received-tpa: "&6📨 &f{sender} &7quiere teletransportarse hacia ti. &a/tpaccept &7o &c/tpdeny"
+  request-received-tpahere: "&6📨 &f{sender} &7quiere que vayas hacia él. &a/tpaccept &7o &c/tpdeny"
+  
+  # Respuestas a solicitudes
+  request-accepted-sender: "&a✓ &f{target} &7ha aceptado tu solicitud de teletransporte."
+  request-accepted-target: "&a✓ &7Has aceptado la solicitud de &f{sender}&7."
+  request-denied-sender: "&c✖ &f{target} &7ha rechazado tu solicitud de teletransporte."
+  request-denied-target: "&a✓ &7Has rechazado la solicitud de &f{sender}&7."
+  request-cancelled: "&6ℹ &7Has cancelado tu solicitud de teletransporte."
+  
+  # Errores
+  error:
+    no-pending-request: "&c✖ &7No tienes solicitudes de teletransporte pendientes."
+    no-outgoing-request: "&c✖ &7No tienes ninguna solicitud de teletransporte pendiente."
+    request-expired: "&c✖ &7La solicitud de teletransporte ha expirado."
+    request-cooldown: "&c✖ &7Debes esperar &f{time} &7segundos antes de enviar otra solicitud."
+    target-cooldown: "&c✖ &7Debes esperar &f{time} &7segundos antes de enviar otra solicitud a &f{target}&7."
+    cannot-send-self: "&c✖ &7No puedes enviarte una solicitud de teletransporte a ti mismo."
+    target-offline: "&c✖ &7El jugador &f{target} &7no está en línea."
+    no-permission: "&c✖ &7No tienes permiso para usar comandos de teletransporte."
+    world-disabled: "&c✖ &7No puedes teletransportarte a este mundo."
+    teleport-moved: "&c✖ &7¡Teletransporte cancelado porque te moviste!"
+    
+  # Teletransporte
+  teleporting: "&a⏳ &7Teletransportando en &f{seconds} &7segundos... No te muevas."
+  teleporting-other: "&a⏳ &7Teletransportando a &f{target} &7en &f{seconds} &7segundos..."
+  teleport-cancelled: "&c✖ &7¡Teletransporte cancelado!"

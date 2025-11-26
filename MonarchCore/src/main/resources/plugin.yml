@@ -1,0 +1,26 @@
+name: MonarchCore
+version: 1.0.0
+main: com.monarchcore.MonarchCore
+api-version: 1.21
+authors: [TuNombre]
+description: Plugin esencial compacto con economía SQLite.
+depend: [Vault]
+
+commands:
+  money:
+    description: Ver saldo o administrar economía.
+    aliases: [balance, bal, ebal]
+    usage: /money
+  pay:
+    description: Enviar dinero.
+    usage: /pay <jugador> <cantidad>
+
+permissions:
+  monarch.money:
+    default: true
+  monarch.money.others:
+    default: op
+  monarch.pay:
+    default: true
+  monarch.admin.economy:
+    default: op

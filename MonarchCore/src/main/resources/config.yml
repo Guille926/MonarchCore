@@ -1,0 +1,74 @@
+# ===================================================================
+# MonarchCore - Configuración Principal
+# ===================================================================
+
+# --- 1. SISTEMA DE TELETRANSPORTE (Global) ---
+teleport:
+  # Tiempo de espera antes de teletransportarse (en segundos).
+  # Pon 0 para que sea instantáneo.
+  # Los admins con permiso 'monarch.warmup.bypass' ignoran esto.
+  warmup: 3
+
+  # Tiempo que debe esperar un jugador entre usos de comandos (en segundos).
+  # Evita spam de /tpa o /home.
+  cooldown: 5
+
+  # ¿Cancelar el teletransporte si el jugador se mueve?
+  cancel-on-move: true
+
+  # Sensibilidad del movimiento (Solo si cancel-on-move es true).
+  # true = Estricto (No puedes ni mover la cámara).
+  # false = Flexible (Puedes mirar alrededor, pero no caminar).
+  strict-movement: false
+
+  # ¿Cancelar si el jugador recibe daño (PvP/PvE) durante la espera?
+  cancel-on-damage: true
+
+# --- 2. HOGARES (Homes) ---
+homes:
+  # Cantidad de hogares por defecto para usuarios sin rango.
+  # Permisos: monarch.homes.<numero>
+  default-limit: 3
+
+  # ¿Permitir códigos de color (&a, &l) en los nombres?
+  allow-colors: false
+
+  # Nombre automático si el jugador usa solo /sethome (sin argumentos)
+  default-name: "hogar"
+
+  # Nombre reservado para la cama del jugador.
+  # Si el jugador tiene cama, aparecerá con este nombre en /homes
+  # y podrá ir a ella usando /home cama (o el nombre que pongas aquí).
+  bed-name: "cama"
+
+  # ¿Mostrar la cama en la lista de /homes?
+  show-bed-in-list: true
+
+# --- 3. SISTEMA TPA (Solicitudes) ---
+tpa:
+  # Tiempo en segundos antes de que una solicitud expire.
+  request-expiry: 60
+
+# --- 4. SISTEMA DE RETORNO (/back) ---
+back:
+  # ¿Guardar la ubicación anterior al morir?
+  save-on-death: true
+
+  # ¿Guardar la ubicación anterior al teletransportarse? (ej: al usar /spawn)
+  save-on-teleport: true
+
+  # ¿Guardar la ubicación en la Base de Datos?
+  # true = La ubicación se recuerda incluso si el servidor se reinicia.
+  # false = Se borra al reiniciar (Ahorra espacio en disco).
+  persist-on-restart: false
+
+# --- 5. ECONOMÍA (Costos) ---
+# Costo por comando. Pon 0.0 para que sea gratis.
+# Requiere que el módulo de economía (Vault) esté activo.
+costs:
+  home: 0.0
+  sethome: 100.0  # Cobrar por establecer un hogar
+  back: 500.0     # Hacemos que morir cueste caro
+  tpa: 50.0
+  spawn: 0.0
+  warp: 0.0
